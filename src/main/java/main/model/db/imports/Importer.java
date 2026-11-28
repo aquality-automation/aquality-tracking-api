@@ -77,7 +77,6 @@ public class Importer extends BaseImporter {
             if (closedImports.contains(i)) {
                 continue;
             }
-            // the import being processed holds the freshest state (log, test run id) in importDto
             if (i != currentImportIndex) {
                 importDto = pendingImports.get(i);
             }

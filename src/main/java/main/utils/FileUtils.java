@@ -30,14 +30,12 @@ public class FileUtils {
                 continue;
             }
 
-            // Keep file name only: the client must not control directories
             String fileName = FilenameUtils.getName(submittedName);
             if (fileName.trim().isEmpty()) {
                 continue;
             }
 
             String filePath = PathUtils.getUniquePath(PathUtils.createPath(destination, fileName));
-            // I/O problems (no rights, no space, etc.) are not swallowed: import must not run with a part of the files
             try (InputStream fileContent = filePart.getInputStream();
                  OutputStream out = new FileOutputStream(new File(filePath))) {
                 int read;
